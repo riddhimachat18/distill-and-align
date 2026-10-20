@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: distill-align-config
+data:
+  MAX_STEPS: "4"
+  MAX_NEW_TOKENS: "192"
+  NUM_THREADS: "2"
+  DTYPE: "fp32"

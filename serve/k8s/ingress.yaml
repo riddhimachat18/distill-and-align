@@ -1,0 +1,14 @@
+# Optional (needs an ingress controller; for kind see the ingress-nginx instructions)
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: distill-align
+spec:
+  rules:
+    - host: distill-align.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: distill-align, port: {number: 80}}

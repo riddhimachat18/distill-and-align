@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: distill-align
+  labels: {app: distill-align}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: distill-align}
+  template:
+    metadata:
+      labels: {app: distill-align}
+    spec:
+      containers:
+        - name: server
+          image: distill-align:latest
+          imagePullPolicy: IfNotPresent   # kind: image loaded with `kind load docker-image`
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef: {name: distill-align-config}
+          resources:
+            requests: {cpu: "1", memory: 3Gi}   # 0.5B fp32 ~2 GB weights + runtime
+            limits: {cpu: "2", memory: 4Gi}
+          startupProbe:                          # model load can take a while
+            httpGet: {path: /health, port: 8080}
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: {path: /health, port: 8080}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /health, port: 8080}
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3

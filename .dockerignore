@@ -1,0 +1,10 @@
+.venv
+.git
+data
+outputs
+report
+wandb
+tests
+scripts
+__pycache__
+*.pyc

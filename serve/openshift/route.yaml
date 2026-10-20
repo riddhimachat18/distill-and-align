@@ -1,0 +1,8 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: distill-align
+spec:
+  to: {kind: Service, name: distill-align}
+  port: {targetPort: 8080}
+  tls: {termination: edge}

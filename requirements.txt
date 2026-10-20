@@ -1,0 +1,18 @@
+# Ranges chosen to be mutually compatible (TRL GRPO + PEFT + Transformers).
+# After your first successful install run:  pip freeze > requirements.lock.txt  and commit it.
+torch>=2.4
+transformers>=4.52,<4.54
+trl>=0.18,<0.21
+peft>=0.15,<0.17
+accelerate>=1.5
+datasets>=3.0
+pandas
+numpy
+matplotlib
+pytest
+pydantic>=2.5
+langgraph>=0.2
+langchain-core>=0.3
+fastapi
+uvicorn
+wandb
