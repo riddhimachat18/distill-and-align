@@ -1,0 +1,1795 @@
+{
+ "name": "base",
+ "split": "test_seen",
+ "args": {
+  "cmd": "run",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": [],
+  "name": "base",
+  "split": "test_seen",
+  "data_dir": "data",
+  "out_dir": "outputs/eval",
+  "max_examples": null,
+  "batch": 16,
+  "dtype": "fp16",
+  "max_steps": 4,
+  "repair": false,
+  "skip_agent": true,
+  "save_traces": false,
+  "injection": false,
+  "injection_n": 100
+ },
+ "summary": {
+  "valid_call": {
+   "mean": 0.8210526315789474,
+   "ci95": [
+    0.7631578947368421,
+    0.8736842105263158
+   ],
+   "n": 190
+  },
+  "tool_acc": {
+   "mean": 0.7,
+   "ci95": [
+    0.631578947368421,
+    0.7631578947368421
+   ],
+   "n": 190
+  },
+  "arg_exact": {
+   "mean": 0.6263157894736842,
+   "ci95": [
+    0.5578947368421052,
+    0.6947368421052632
+   ],
+   "n": 190
+  },
+  "failures": {
+   "ok": 119,
+   "wrong_tool": 4,
+   "hallucinated_tool": 4,
+   "wrong_args": 14,
+   "unneeded_call": 17,
+   "bad_args": 30,
+   "missed_call": 2
+  },
+  "by_category": {
+   "ambiguous": {
+    "valid_call": 1.0,
+    "tool_acc": 0.0,
+    "arg_exact": 0.0,
+    "task_success": 0.0
+   },
+   "multi": {
+    "valid_call": 0.6964285714285714,
+    "tool_acc": 0.625,
+    "arg_exact": 0.5178571428571429,
+    "task_success": 0.0
+   },
+   "none": {
+    "valid_call": 0.7931034482758621,
+    "tool_acc": 0.3103448275862069,
+    "arg_exact": 0.3103448275862069,
+    "task_success": 0.0
+   },
+   "single": {
+    "valid_call": 0.8921568627450981,
+    "tool_acc": 0.8725490196078431,
+    "arg_exact": 0.7941176470588235,
+    "task_success": 0.0
+   }
+  }
+ },
+ "per_example": [
+  {
+   "id": "s000026",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(3 * (15 / 3)) + 2\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000039",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"London\", \"unit\": \"f\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000067",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Paris\", \"unit\": \"f\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000103",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Paris\", \"unit\": \"c\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000147",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"TSLA\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000161",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"London\", \"unit\": \"f\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(12+8)*3\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "wrong_tool"
+  },
+  {
+   "id": "s000166",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000177",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"mile\", \"to_unit\": \"kilometer\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculate\", \"arguments\": {\"value\": 50, \"operator\": \"*\", \"operands\": [3, 7]}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "hallucinated_tool"
+  },
+  {
+   "id": "s000196",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Paris\", \"unit\": \"c\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000251",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"km\", \"to_unit\": \"m\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "s000256",
+   "category": "none",
+   "output": "Of course! What kind of ingredients do you need help with specifically? For example, cooking with gluten-free flour, dairy-free milk alternatives, or any other specific requirements?",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000299",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"London\", \"unit\": \"f\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"search_docs\", \"arguments\": {\"query\": \"reset password\", \"top_k\": 3}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000321",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"meeting with team\", \"date\": \"2023-10-05\", \"time\": \"14:30\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000342",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"TSLA\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000346",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"Finish project proposal\", \"priority\": \"high\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000362",
+   "category": "ambiguous",
+   "output": "<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"Finish report\", \"priority\": \"medium\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "s000389",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"My Birthday Party\", \"date\": \"2023-08-15\", \"time\": \"19:00\", \"duration_minutes\": 4}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s000458",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000479",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 100, \"from_unit\": \"m\", \"to_unit\": \"ft\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000527",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Paris\", \"unit\": \"f\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-11-15\", \"time\": \"14:30\", \"duration_minutes\": 1500}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s000555",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"35 * (12 - 4) + 27 / 3\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000564",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Paris\", \"unit\": \"c\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000640",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(2 * (3 + 4)) - 5\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000644",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"submit research paper\", \"priority\": \"high\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-10-05\", \"time\": \"14:30\", \"duration_minutes\": 90}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s000647",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"TSLA\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000651",
+   "category": "ambiguous",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(10 + 2 * (x)) + 5\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "s000680",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Doctor's Appointment\", \"date\": \"2023-11-25\", \"time\": \"14:30\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000700",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000702",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(3 * (9/5) * (68-32))\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000713",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"Egyptian pyramids\", \"priority\": \"high\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "s000733",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"mi\", \"to_unit\": \"ft\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000758",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"m\", \"to_unit\": \"ft\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000809",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(3 * (12 + 5)) - MSFT\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "wrong_tool"
+  },
+  {
+   "id": "s000842",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Team Meeting\", \"date\": \"2023-10-15\", \"time\": \"13:00\", \"duration_minutes\": 60}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(12+8)*5-10\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "s000844",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(5 * (12 + 3)) - 7\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "wrong_tool"
+  },
+  {
+   "id": "s000873",
+   "category": "none",
+   "output": "Sure, how can I assist you today? Do you have a specific question related to the weather that you'd like to discuss?",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000882",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"23 * 5 - 17 / 4 + 10\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000912",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(3 * (4 + 2)) - 5 / 1\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000920",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"mi\", \"to_unit\": \"km\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Tokyo\", \"unit\": \"c\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000925",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"Submit marketing report\", \"priority\": \"medium\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000936",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"Complete project proposal by Friday\", \"priority\": \"medium\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000945",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(5 * (12 + 3)) - 7\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s000979",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 100, \"from_unit\": \"lbs\", \"to_unit\": \"kg\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AMZN\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s001040",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001068",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(3 * (5 + 2)) - 4\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001084",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 100, \"from_unit\": \"mi\", \"to_unit\": \"km\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001148",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Doctor's Appointment\", \"date\": \"2023-11-15\", \"time\": \"14:30\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001172",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"search_docs\", \"arguments\": {\"query\": \"cold remedies\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "s001181",
+   "category": "single",
+   "output": "Sure, I can help with that. Could you please provide me with the title of your event?",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "missed_call"
+  },
+  {
+   "id": "s001216",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-10-07\", \"time\": \"19:00\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s001221",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"3 * (5 + 2) - 4\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001265",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001266",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"Submit project report\", \"priority\": \"medium\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001270",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"Submit final report to clients\", \"priority\": \"high\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001278",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 100, \"from_unit\": \"m\", \"to_unit\": \"ft\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"London\", \"unit\": \"f\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "s001286",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Team Meeting\", \"date\": \"2023-04-15\", \"time\": \"13:00\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "s001311",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"MSFT\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(123*456)\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001320",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"km\", \"to_unit\": \"m\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001341",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"London\", \"unit\": \"f\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001449",
+   "category": "none",
+   "output": "Sure, I can offer some suggestions for organizing your bookshelf. Here are a few tips:\n\n1. **Sort by Last Use**: Keep books that haven't been used recently at the bottom.\n2. **Group Books by Subject**: Organize books by subject (e.g., fiction, non-fiction) to make it easier to find what you need.\n3. **Use Shelf Labels**: Label each shelf clearly so you know where everything goes.\n4. **Keep Books in Order**: Make sure all books are facing the same direction to keep them organized.\n5. **Regularly Update**: Periodically update your shelves to ensure they remain tidy.\n\nWould you like me to implement these tips?",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001494",
+   "category": "none",
+   "output": "Sure thing! I'm currently busy but ready to help if needed. Do you have any specific topics or interests you'd like to discuss?",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001495",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"submit report\", \"priority\": \"medium\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001498",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"your_city_name\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "hallucinated_tool"
+  },
+  {
+   "id": "s001541",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"TSLA\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001580",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"team meeting\", \"date\": \"2023-10-05\", \"time\": \"14:30\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001684",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Meeting with Client\", \"date\": \"2023-04-07\", \"time\": \"10:30:00\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s001768",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Doctor's Appointment\", \"date\": \"2023-10-05\", \"time\": \"14:30\", \"duration_minutes\": 30}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001868",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(5 * (12 + 3)) - 7 / 2\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001872",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"3 * (5 + 2) - 4 / 2\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001894",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"16 * 34\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 90, \"from_unit\": \"\u00b0C\", \"to_unit\": \"\u00b0F\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s001925",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(35 + 42) - (7 * 2)\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001933",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"km\", \"to_unit\": \"mi\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001942",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"family gathering\", \"date\": \"2023-10-05\", \"time\": \"18:30\", \"duration_minutes\": 4}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s001945",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Doctor's App\", \"date\": \"2023-11-15\", \"time\": \"14:30\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001958",
+   "category": "none",
+   "output": "Sure, I can help with that. Could you please tell me what book you're currently reading and any other interesting topics you'd like to discuss?",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001965",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Paris\", \"unit\": \"f\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 5, \"from_unit\": \"km\", \"to_unit\": \"mi\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "s001978",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"3 * (15 + 7) - 4\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s001979",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s002012",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"Finish the book report\", \"priority\": \"high\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"Schedule a meeting with Sarah\", \"priority\": \"medium\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "wrong_tool"
+  },
+  {
+   "id": "s002029",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"km\", \"to_unit\": \"m\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "s002064",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"search_docs\", \"arguments\": {\"query\": \"public speaking tips\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "s002069",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(5 + 3) * 2\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "s002108",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-10-05\", \"time\": \"19:00\", \"duration_minutes\": 3}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s002111",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"GOOG\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "s002175",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Meeting with team\", \"date\": \"2023-11-15\", \"time\": \"14:30\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "s002186",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s002235",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 500, \"from_unit\": \"km\", \"to_unit\": \"m\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "s002287",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"3 * (5 + 2) - 4\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s002311",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s002349",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"GOOG\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s002363",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"ft\", \"to_unit\": \"m\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s002390",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 100, \"from_unit\": \"kg\", \"to_unit\": \"lbs\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"2*(5+3)\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s002406",
+   "category": "ambiguous",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(5 * (3 + x))\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "s002408",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"GOOG\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"kg\", \"to_unit\": \"lbs\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s002448",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(123 + 456) - 78\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s002460",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"MSFT\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s002467",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Delhi\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "s002482",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"Recommend a good book to read this weekend\", \"priority\": \"high\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "s002515",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"km\", \"to_unit\": \"mi\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(2 * 3) + (5 * (7 - 4))\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s002593",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Team Meeting\", \"date\": \"2023-10-05\", \"time\": \"14:30\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s002614",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"MSFT\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s002658",
+   "category": "single",
+   "output": "Sure, I can help with that. Let's create an event for your sister's birthday party. Here\u2019s how we can proceed:\n\n1. **Date**: November 15, 2023 (Saturday)\n2. **Time**: 7:00 PM\n3. **Duration**: Until 10:00 PM\n\nWould you like to proceed with creating this event now?",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "missed_call"
+  },
+  {
+   "id": "s002662",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AMZN\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s002741",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"search_docs\", \"arguments\": {\"query\": \"fun facts\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "s002742",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"km\", \"to_unit\": \"ft\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s002757",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-10-07\", \"time\": \"20:00\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s002763",
+   "category": "none",
+   "output": "Sure, what genre would you like me to suggest? For example, science fiction, romance, mystery, etc.",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s002782",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Doctor's Appointment\", \"date\": \"2023-03-15\", \"time\": \"13:00\", \"duration_minutes\": 60}}\n</tool_call>\n<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"Respond to Jane's email\", \"priority\": \"medium\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "s002831",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Weekly Team Update\", \"date\": \"2023-11-18\", \"time\": \"13:00:00\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s002832",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"search_docs\", \"arguments\": {\"query\": \"stranger things latest episode\", \"top_k\": 3}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "s002885",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Doctor's Appointment\", \"date\": \"2023-03-19\", \"time\": \"13:00\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "s003008",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Doctor's Appointment\", \"date\": \"2023-10-05\", \"time\": \"14:30\", \"duration_minutes\": 30}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s003037",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"submit project report\", \"priority\": \"medium\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s003075",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Paris\", \"unit\": \"c\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s003085",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 100, \"from_unit\": \"km\", \"to_unit\": \"mi\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"search_docs\", \"arguments\": {\"query\": \"printer settings\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s003092",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Team Meeting\", \"date\": \"2023-04-07T15:00:00\", \"time\": \"15:00\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s003196",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"London\", \"unit\": \"f\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s003236",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Family Picnic\", \"date\": \"2023-06-15\", \"time\": \"13:00:00\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s003244",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"MSFT\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"5 * (3 + 2) - 4 * 2 / 2\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s003350",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Weekly Team Meeting\", \"date\": \"2023-06-15\", \"time\": \"15:00:00\", \"duration_minutes\": 2}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s003371",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 100, \"from_unit\": \"m\", \"to_unit\": \"ft\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s003447",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"MSFT\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s003466",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(3 * (15 - 5)) + 2\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s003635",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(23*15) + 7\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 180, \"from_unit\": \"mi\", \"to_unit\": \"km\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s003724",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-04-17\", \"time\": \"14:00\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s003747",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Tokyo\", \"unit\": \"f\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s003831",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Delhi\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "s003839",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Doctor's Appointment\", \"date\": \"2023-10-05\", \"time\": \"14:30\", \"duration_minutes\": 90}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s003869",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Sydney\", \"unit\": \"f\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s003873",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"MSFT\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 100, \"from_unit\": \"m\", \"to_unit\": \"ft\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s003934",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s003983",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"35 * 6 - 17 / 2 + 4\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-10-09\", \"time\": \"10:30\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s004003",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"Submit final report\", \"priority\": \"high\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s004122",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"3 * (5 + 2) - 4 / 2\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s004141",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"finish project report\", \"priority\": \"high\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-10-05\", \"time\": \"14:30-15:00\", \"duration_minutes\": 30}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s004179",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"m\", \"to_unit\": \"ft\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s004211",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"Submit Marketing Report\", \"priority\": \"medium\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s004254",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-10-05\", \"time\": \"18:00\", \"duration_minutes\": 8}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s004297",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(3 * (15 + 7)) / 2\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 160, \"from_unit\": \"lb\", \"to_unit\": \"kg\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s004327",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"Submit project report\", \"priority\": \"medium\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s004370",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"TSLA\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s004428",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"New York\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "s004445",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"todo_add, create_event\", \"arguments\": {\"task\": \"Organize digital notes\", \"priority\": \"high\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "hallucinated_tool"
+  },
+  {
+   "id": "s004565",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"New York\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s004584",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"weather_forecast\", \"arguments\": {\"date\": \"2023-10-07\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "hallucinated_tool"
+  },
+  {
+   "id": "s004603",
+   "category": "none",
+   "output": "Sure, I can help with that. Could you please tell me your zip code so I can look up the current weather in your area?",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s004645",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Paris\", \"unit\": \"c\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(3 * (5 + 2)) - 4\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s004699",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Paris\", \"unit\": \"f\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"km\", \"to_unit\": \"mi\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s004754",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"mile\", \"to_unit\": \"kilometer\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s004769",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Paris\", \"unit\": \"c\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(3 * (4 + 5)) - 2\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s004773",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-10-07\", \"time\": \"13:00\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s004794",
+   "category": "none",
+   "output": "Sure, I can help with that. Here are some popular attractions in Paris:\n\n1. **Eiffel Tower**: A must-visit landmark.\n2. **Louvre Museum**: Home to famous artworks like the Mona Lisa.\n3. **Montmartre**: Known for its charming streets and art galleries.\n4. **Champs-Elys\u00e9es**: A vibrant area with cafes, shops, and restaurants.\n5. **Palace of Versailles**: A beautiful palace where Louis XIV lived.\n6. **Arc de Triomphe**: A iconic monument with a statue of Napoleon Bonaparte.\n7. ** Notre-Dame Cathedral**: A stunning Gothic cathedral.\n8. **Mus\u00e9e d'Orsay**: Features a collection of Impressionist paintings.\n9. **Grand Palais**: Another impressive building with a museum inside.\n10. **Bastille Day Parade**: Enjoy this historic event on Bastille Day.\n\nWould you like more information on any of these places?",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s004809",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"MSFT\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "s004875",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(3 * (2 + 5)) - 4\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s004915",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 100, \"from_unit\": \"kg\", \"to_unit\": \"lbs\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s004942",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"London\", \"unit\": \"f\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s004978",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"London\", \"unit\": \"f\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s004995",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"weekly meeting\", \"date\": \"2023-10-05\", \"time\": \"14:30\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s005029",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"MSFT\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s005074",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Doctor's Appointment\", \"date\": \"2023-10-05\", \"time\": \"14:30\", \"duration_minutes\": 60}}\n</tool_call>\n<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"Submit report\", \"priority\": \"high\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s005078",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 8848, \"from_unit\": \"m\", \"to_unit\": \"km\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "s005107",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"Submit project proposal\", \"priority\": \"medium\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Tokyo\", \"unit\": \"c\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s005134",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"London\", \"unit\": \"f\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 150, \"from_unit\": \"kg\", \"to_unit\": \"lbs\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s005147",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"Submit final report by Friday\", \"priority\": \"high\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"m\", \"to_unit\": \"ft\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s005199",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 150, \"from_unit\": \"lbs\", \"to_unit\": \"kg\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s005202",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"5 * (12 + 3)\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Paris\", \"unit\": \"f\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s005215",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"schedule meeting with team\", \"priority\": \"medium\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s005224",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 100, \"from_unit\": \"m\", \"to_unit\": \"ft\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-10-15\", \"time\": \"15:00\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s005243",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Doctor's Appointment\", \"date\": \"2023-11-15\", \"time\": \"14:30\", \"duration_minutes\": 30}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "s005261",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s005278",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"5 * (12 + 3) - 4 / 2\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s005292",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s005345",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"3 * (5 + 2) - 4 \u00f7 2\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "s005359",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(123 * (456 + 789)) - 1011\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s005370",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Paris\", \"unit\": \"f\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 5, \"from_unit\": \"km\", \"to_unit\": \"m\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "s005409",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"GOOG\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "s005434",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"km\", \"to_unit\": \"mi\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"London\", \"unit\": \"f\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s005555",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"search_docs\", \"arguments\": {\"query\": \"how to create a new account\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "s005558",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(123 * (456 + 789)) - 1000\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s005613",
+   "category": "none",
+   "output": "Sure thing! Let's get your favorite stocks today. Could you please tell me which stock you're interested in?",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s005674",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"search_docs\", \"arguments\": {\"query\": \"troubleshooting slow load times\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 5, \"from_unit\": \"kg\", \"to_unit\": \"lbs\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s005692",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s005710",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-11-30\", \"time\": \"14:30\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s005777",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"TSLA\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"London\", \"unit\": \"f\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s005779",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"London\", \"unit\": \"f\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s005822",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"London\", \"unit\": \"f\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s005829",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Tokyo\", \"unit\": \"c\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "s005914",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Friend's Birthday Bash\", \"date\": \"2023-05-15\", \"time\": \"19:00\", \"duration_minutes\": 4}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s005925",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AMZN\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 50, \"from_unit\": \"kg\", \"to_unit\": \"lbs\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "s005965",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"title\": \"Doctor's Appointment\", \"date\": \"2023-11-15\", \"time\": \"14:30\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  }
+ ]
+}

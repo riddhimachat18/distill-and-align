@@ -46,17 +46,18 @@ def reward_tool(completions, gold_calls_json, **kw) -> list[float]:
     return out
 
 
-def _arg_score(pred_calls: list[dict], gold_calls: list[dict]) -> float:
+def _arg_score(pred_calls: list[dict], gold_calls: list[dict], query: str | None = None) -> float:
     if not gold_calls:
         return 1.0 if not pred_calls else 0.0
     if not pred_calls:
         return 0.0
+    gold_by_name = {g["name"]: g["arguments"] for g in gold_calls}
     pool = collections.defaultdict(list)
     for pc in pred_calls:
-        pool[pc["name"]].append(canon_args(pc["name"], pc["arguments"]))
+        pool[pc["name"]].append(canon_args(pc["name"], pc["arguments"], gold_by_name.get(pc["name"]), query))
     scores = []
     for gc in gold_calls:
-        gargs = canon_args(gc["name"], gc["arguments"])
+        gargs = canon_args(gc["name"], gc["arguments"], gc["arguments"], query)
         if not pool[gc["name"]]:
             scores.append(0.0)
             continue
@@ -71,12 +72,13 @@ def _arg_score(pred_calls: list[dict], gold_calls: list[dict]) -> float:
     return sum(scores) / len(scores)
 
 
-def reward_args(completions, gold_calls_json, **kw) -> list[float]:
-    """Fraction of argument key/values matching gold (matched per call, canonicalised, defaults filled)."""
+def reward_args(completions, gold_calls_json, query=None, **kw) -> list[float]:
+    # Fraction of argument key/values matching gold (canonicalised, defaults filled, ungrounded fields ignored).
+    qs = query if query is not None else [None] * len(completions)
     out = []
-    for c, g in zip(completions, gold_calls_json):
+    for c, g, q in zip(completions, gold_calls_json, qs):
         p = parse_output(_text(c))
-        out.append(_arg_score(p["calls"], _gold(g)) if _valid(p) else 0.0)
+        out.append(_arg_score(p["calls"], _gold(g), q) if _valid(p) else 0.0)
     return out
 
 

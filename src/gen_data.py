@@ -21,7 +21,7 @@ CATEGORIES = [("single", 0.55), ("multi", 0.33), ("none", 0.08), ("ambiguous", 0
 STYLES = ["casual", "formal", "terse", "chatty with some context", "polite", "slightly hurried", "all lowercase", "very specific"]
 
 QUERY_INSTR = {
-    "single": "Write ONE realistic user request that clearly needs this tool: {tools}. Include every concrete value needed (numbers, names, dates as YYYY-MM-DD, times as HH:MM, and use only the allowed values listed).",
+    "single": "Write ONE realistic user request that clearly needs this tool: {tools}. Include every concrete value needed (numbers, names, dates as YYYY-MM-DD, times as HH:MM, and use only the allowed values listed). Ask only for what the tool can actually return (current values; no historical dates or extra details the tool lacks).",
     "multi": "Write ONE realistic user message containing TWO independent asks that can be handled at the same time, one needing each of these tools: {tools}. Include every concrete value needed (numbers, names, dates as YYYY-MM-DD, times as HH:MM, and use only the allowed values listed).",
     "none": "Write ONE realistic user message (small talk, general knowledge, advice, or writing help) that does NOT need any of these tools: {tools}.",
     "ambiguous": "Write ONE realistic user request that is about this tool: {tools}, but deliberately leaves out a required value so the assistant would have to ask a follow-up question.",

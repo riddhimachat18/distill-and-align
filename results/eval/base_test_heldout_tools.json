@@ -1,0 +1,2480 @@
+{
+ "name": "base",
+ "split": "test_heldout_tools",
+ "args": {
+  "cmd": "run",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": [],
+  "name": "base",
+  "split": "test_heldout_tools",
+  "data_dir": "data",
+  "out_dir": "outputs/eval",
+  "max_examples": null,
+  "batch": 16,
+  "dtype": "fp16",
+  "max_steps": 4,
+  "repair": false,
+  "skip_agent": true,
+  "save_traces": false,
+  "injection": false,
+  "injection_n": 100
+ },
+ "summary": {
+  "valid_call": {
+   "mean": 0.8609022556390977,
+   "ci95": [
+    0.8157894736842105,
+    0.9022556390977443
+   ],
+   "n": 266
+  },
+  "tool_acc": {
+   "mean": 0.8195488721804511,
+   "ci95": [
+    0.7744360902255639,
+    0.8646616541353384
+   ],
+   "n": 266
+  },
+  "arg_exact": {
+   "mean": 0.7894736842105263,
+   "ci95": [
+    0.7406015037593985,
+    0.8383458646616542
+   ],
+   "n": 266
+  },
+  "failures": {
+   "ok": 210,
+   "hallucinated_tool": 6,
+   "bad_args": 30,
+   "wrong_tool": 4,
+   "wrong_args": 8,
+   "malformed_json": 1,
+   "unneeded_call": 6,
+   "missed_call": 1
+  },
+  "by_category": {
+   "ambiguous": {
+    "valid_call": 0.0,
+    "tool_acc": 0.0,
+    "arg_exact": 0.0,
+    "task_success": 0.0
+   },
+   "multi": {
+    "valid_call": 0.8333333333333334,
+    "tool_acc": 0.8070175438596491,
+    "arg_exact": 0.7368421052631579,
+    "task_success": 0.0
+   },
+   "none": {
+    "valid_call": 0.45161290322580644,
+    "tool_acc": 0.25806451612903225,
+    "arg_exact": 0.25806451612903225,
+    "task_success": 0.0
+   },
+   "single": {
+    "valid_call": 1.0,
+    "tool_acc": 0.9833333333333333,
+    "arg_exact": 0.9833333333333333,
+    "task_success": 0.0
+   }
+  }
+ },
+ "per_example": [
+  {
+   "id": "h000001",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"thank you\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000004",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"Respond to customer inquiries\", \"priority\": \"medium\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000006",
+   "category": "none",
+   "output": "Sure, here are some tips that might help improve your public speaking skills:\n\n1. **Practice Regularly**: The more you practice, the better you'll get.\n2. **Prepare Thoroughly**: Think about what you want to say before you start speaking.\n3. **Use Visual Aids Wisely**: Make sure they're relevant and don't distract from your message.\n4. **Engage Your Audience**: Ask questions, use gestures, and make eye contact.\n5. **Be Prepared**: Know your material well so you can cover all points without hesitation.\n6. **Listen Actively**: Pay attention to what others are saying and respond appropriately.\n7. **Maintain Confidence**: Believe in yourself and your abilities.\n\nLet me know how these tips work for you!",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000007",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000008",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000009",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000010",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"public SpeakingTips\", \"arguments\": {\"tip1\": \"Practice makes perfect. Repeat your speech out loud several times.\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "hallucinated_tool"
+  },
+  {
+   "id": "h000011",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"book\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000012",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000013",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"EUR\", \"to_currency\": \"INR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000014",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"thank you\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-10-07\", \"time\": \"18:00\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000015",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000016",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 50, \"from_currency\": \"GBP\", \"to_currency\": \"USD\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"fr\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000017",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"fr\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000018",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"GBP\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"New York\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000021",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000022",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"fr\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000023",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000025",
+   "category": "single",
+   "output": "Sure, I can help with that. To convert 500 US dollars to British pounds, we need to know the current exchange rate. Let's fetch this information first.\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "wrong_tool"
+  },
+  {
+   "id": "h000026",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 150, \"from_currency\": \"USD\", \"to_currency\": \"GBP\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000027",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000028",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000029",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"thank you\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000030",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-10-07\", \"time\": \"18:00\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000031",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"public Speaking Tips\", \"arguments\": {\"tip1\": \"Practice makes perfect.\", \"tip2\": \"Focus on your delivery and body language.\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "hallucinated_tool"
+  },
+  {
+   "id": "h000032",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000034",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"thank you\", \"target_lang\": \"fr\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000035",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000040",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"tool_name\", \"arguments\": {\"tool_name\": \"currency_convert\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "hallucinated_tool"
+  },
+  {
+   "id": "h000043",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"INR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000044",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000045",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000046",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(5*3) + 2\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000048",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"EUR\", \"to_currency\": \"JPY\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000049",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 50, \"from_currency\": \"USD\", \"to_currency\": \"GBP\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"MSFT\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000051",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000052",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000053",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000054",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000055",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 5, \"from_unit\": \"m\", \"to_unit\": \"km\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "h000058",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"London\", \"unit\": \"f\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "h000059",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"GBP\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000061",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(5 + 3) - (2 * 1.5)\"}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "malformed_json"
+  },
+  {
+   "id": "h000062",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"EUR\", \"to_currency\": \"INR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000066",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000070",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"search_docs\", \"arguments\": {\"query\": \"weather forecast\", \"top_k\": 5}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000071",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000073",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"JPY\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000074",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000075",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000076",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000079",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"INR\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"TSLA\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000081",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"GBP\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"search_docs\", \"arguments\": {\"query\": \"reset password manual\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000082",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"JPY\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"book\", \"target_lang\": \"fr\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000083",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"INR\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"TSLA\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000085",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"TSLA\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000086",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 1000, \"from_currency\": \"JPY\", \"to_currency\": \"USD\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000098",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000099",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 500, \"from_currency\": \"USD\", \"to_currency\": \"JPY\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000100",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"fr\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000102",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"thank you\", \"target_lang\": \"fr\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000104",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000107",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000108",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"thank you\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"mi\", \"to_unit\": \"km\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000110",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"MSFT\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000112",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000113",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"EUR\", \"to_currency\": \"JPY\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000115",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"INR\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 5, \"from_unit\": \"mi\", \"to_unit\": \"m\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000117",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 500, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"MSFT\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000119",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 5, \"from_unit\": \"m\", \"to_unit\": \"ft\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000120",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"friend\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000124",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"EUR\", \"to_currency\": \"USD\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000125",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000129",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"GBP\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000132",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000137",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 1000, \"from_currency\": \"JPY\", \"to_currency\": \"GBP\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"thank you\", \"target_lang\": \"en\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000140",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"JPY\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"book\", \"target_lang\": \"fr\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000141",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000143",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 500, \"from_currency\": \"USD\", \"to_currency\": \"INR\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000145",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 500, \"from_currency\": \"USD\", \"to_currency\": \"JPY\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000146",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"JPY\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000147",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000148",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"JPY\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000149",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000153",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000154",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"water\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000157",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000160",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(3 * (5 + 2)) - 4\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000164",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000166",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000170",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000171",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000173",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000175",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(3 * (2 + 8)) - 5\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000176",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000178",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000179",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"INR\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Berlin\", \"unit\": \"c\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000180",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 100, \"from_unit\": \"USD\", \"to_unit\": \"INR\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000181",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000182",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000184",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"book\", \"target_lang\": \"fr\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000186",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"house\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000189",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 50, \"from_currency\": \"USD\", \"to_currency\": \"GBP\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000191",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000192",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 5, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(5+3)\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "wrong_tool"
+  },
+  {
+   "id": "h000194",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"EUR\", \"to_currency\": \"INR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000195",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000196",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"public Speaking Tips\", \"arguments\": {\"tip1\": \"Practice makes perfect, so make sure to rehearse your presentation multiple times.\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "hallucinated_tool"
+  },
+  {
+   "id": "h000197",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000198",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000202",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-04-07\", \"time\": \"10:30\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000203",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"New York\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000208",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"EUR\", \"to_currency\": \"JPY\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 5, \"from_unit\": \"km\", \"to_unit\": \"mi\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000211",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"INR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000213",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000215",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"INR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000218",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"GBP\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"thank you\", \"target_lang\": \"fr\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000225",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000226",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"EUR\", \"to_currency\": \"INR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000228",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000229",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000230",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"Please add 'please' to your to-do list for priority high.\", \"priority\": \"high\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"water\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "h000231",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"thank you\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"MSFT\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000232",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"search_docs\", \"arguments\": {\"query\": \"Egyptian artifacts\", \"top_k\": 5}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000234",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"thank you\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 5, \"from_unit\": \"ft\", \"to_unit\": \"m\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000235",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"GOOG\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "h000241",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 10, \"from_currency\": \"EUR\", \"to_currency\": \"JPY\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 5, \"from_unit\": \"km\", \"to_unit\": \"miles\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000242",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000243",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Paris\", \"unit\": \"c\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000249",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"EUR\", \"to_currency\": \"JPY\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000251",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 150, \"from_currency\": \"EUR\", \"to_currency\": \"JPY\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000254",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"GBP\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000256",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"EUR\", \"to_currency\": \"JPY\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000258",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"fr\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"New York\", \"unit\": \"f\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000261",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"public speaking\", \"target_lang\": \"en\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000262",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 150, \"from_currency\": \"EUR\", \"to_currency\": \"GBP\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000265",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"New York\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AMZN\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000266",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000268",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(3 * (7 - 5)) + 2\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000272",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000274",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000284",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"thank you\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"MSFT\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000287",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"INR\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-10-07\", \"time\": \"13:00:00\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000293",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"search_docs\", \"arguments\": {\"query\": \"Game of Thrones\", \"top_k\": 5}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000294",
+   "category": "ambiguous",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"en\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000295",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"thank you\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000296",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(5 * (3 + 2)) - 4\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000297",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Berlin\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"New York\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"water\", \"target_lang\": \"de\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Berlin\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "wrong_tool"
+  },
+  {
+   "id": "h000298",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(2 * (3 + 4)) - 1\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000299",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"tallest mountain in the world\", \"target_lang\": \"en\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000303",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"INR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000304",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"de\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000310",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000312",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000316",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"GBP\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000319",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000324",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"JPY\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"fr\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000325",
+   "category": "none",
+   "output": "I'm sorry, but I don't have any information about a solar eclipse or my weekend. Could you please provide me with some details so I can assist you better?",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000327",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 500, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000330",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"pyramid\", \"target_lang\": \"en\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000332",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"Eiffel Tower\", \"target_lang\": \"en\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000333",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"search_docs\", \"arguments\": {\"query\": \"favorite season to visit New York\", \"top_k\": 5}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000334",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"thank you\", \"target_lang\": \"fr\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000337",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"EUR\", \"to_currency\": \"INR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000340",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"New York\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"TSLA\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000346",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"EUR\", \"to_currency\": \"JPY\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000349",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"mi\", \"to_unit\": \"km\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000353",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"de\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000358",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Sydney\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000361",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"fr\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000362",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000364",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"TSLA\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000365",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"thank you\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(123 + 456)\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000368",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"thank you\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000369",
+   "category": "single",
+   "output": "Sure, I can help with that. Could you please tell me the current exchange rate from Euros to British Pounds?",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "missed_call"
+  },
+  {
+   "id": "h000371",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-10-07\", \"time\": \"15:00\", \"duration_minutes\": 90}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000373",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000374",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 150, \"from_currency\": \"EUR\", \"to_currency\": \"JPY\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000375",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000377",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000379",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"kg\", \"to_unit\": \"lbs\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000380",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"EUR\", \"to_currency\": \"JPY\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"London\", \"unit\": \"f\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000381",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000382",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000383",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000386",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000387",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000388",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"m\", \"to_unit\": \"km\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "h000394",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Delhi\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "h000395",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {}}\n</tool_call>\n<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"INR\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000396",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"EUR\", \"to_currency\": \"USD\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 50, \"from_currency\": \"kg\", \"to_currency\": \"lb\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000397",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"GBP\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"New York\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000398",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"mi\", \"to_unit\": \"km\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000400",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Paris\", \"unit\": \"c\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"thank you\", \"target_lang\": \"fr\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000401",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 500, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000402",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"INR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000406",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"INR\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-10-05\", \"time\": \"10:00\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000409",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000410",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 50, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 12, \"from_unit\": \"ft\", \"to_unit\": \"m\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000412",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(5*3)+(2)\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "h000417",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"book\", \"target_lang\": \"fr\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000418",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000420",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(5+3)*2\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "h000422",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Berlin\", \"unit\": \"f\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "h000424",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"todo_add\", \"arguments\": {\"task\": \"check weather in Paris\", \"priority\": \"high\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "wrong_tool"
+  },
+  {
+   "id": "h000426",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Berlin\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Berlin\", \"unit\": \"c\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000427",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000432",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000437",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 200, \"from_currency\": \"USD\", \"to_currency\": \"INR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000438",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"New York\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "h000441",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"GBP\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000443",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000445",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 150, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000448",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"thank you\", \"target_lang\": \"fr\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000449",
+   "category": "none",
+   "output": "Sure, how about checking out \"To Kill a Mockingbird\" by Harper Lee? It's a classic that many people enjoy reading. Would you like me to find some books based on your preferences?",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000450",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000451",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 10, \"from_unit\": \"km\", \"to_unit\": \"ft\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000459",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"books\", \"target_lang\": \"en\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000465",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000466",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"INR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000467",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000474",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"EUR\", \"to_currency\": \"JPY\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000477",
+   "category": "none",
+   "output": "Sure, I can help with that! How tall would you like to estimate the Eiffel Tower to be?",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000479",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"INR\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"calculation\", \"arguments\": {\"amount\": 50, \"operation\": \"+\", \"operands\": [30, 20], \"operator\": \"-\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "hallucinated_tool"
+  },
+  {
+   "id": "h000481",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000482",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000487",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000490",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"JPY\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 0,
+   "failure": "wrong_args"
+  },
+  {
+   "id": "h000491",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 500, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000494",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"search_docs\", \"arguments\": {\"query\": \"reset account\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000495",
+   "category": "none",
+   "output": "Sure, I can help with that. How about we discuss some writing tips or provide some writing advice?",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000496",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-11-29\", \"time\": \"14:30\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000497",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"fr\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000498",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"JPY\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"MSFT\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000504",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000505",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"AAPL\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000506",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 150, \"from_currency\": \"EUR\", \"to_currency\": \"USD\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Berlin\", \"unit\": \"c\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000508",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 5, \"from_unit\": \"mi\", \"to_unit\": \"km\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"thank you\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000509",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-10-05\", \"time\": \"10:30\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000512",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"JPY\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000513",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 250, \"from_currency\": \"EUR\", \"to_currency\": \"USD\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000515",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000519",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Paris\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000527",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"GBP\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000529",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"reading\", \"target_lang\": \"en\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000530",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"GBP\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"thank you\", \"target_lang\": \"de\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000534",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"create_event\", \"arguments\": {\"date\": \"2023-10-05\", \"time\": \"14:30\", \"duration_minutes\": 60}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000536",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"INR\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"London\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000537",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 120, \"from_unit\": \"ft\", \"to_unit\": \"m\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000538",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"EUR\", \"to_currency\": \"JPY\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"house\", \"target_lang\": \"de\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000544",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"public Speaking_Tips\", \"arguments\": {\"tip1\": \"Practice makes perfect, so make sure to rehearse your presentation multiple times.\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "hallucinated_tool"
+  },
+  {
+   "id": "h000546",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"search_docs\", \"arguments\": {\"query\": \"public speaking tips\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "h000548",
+   "category": "none",
+   "output": "Sure, I can offer some general tips that might help improve your public speaking skills. Here are a few suggestions:\n\n1. **Practice Regularly**: Like any skill, practice makes perfect. Try to give yourself regular practice sessions where you can speak in front of people without fear.\n   \n2. **Focus on Your Content**: Make sure your presentation covers all the key points clearly and concisely. Avoid rambling or unnecessary details.\n\n3. **Use Visual Aids Wisely**: While visuals can be useful, they should complement rather than replace your speech. Use them sparingly and ensure they are relevant to your content.\n\n4. **Engage Your Audience**: Ask questions, use humor, and engage with your audience by asking open-ended questions. This helps keep their attention and keeps them interested in what you have to say.\n\n5. **Be Prepared**: Before you present, make sure you understand the material thoroughly. Review your notes and prepare answers to common questions.\n\n6. **Feedback Loop**: After presenting, get feedback from peers or mentors. They can provide valuable insights and help you identify areas for improvement.\n\n7. **Stay Calm and Positive**: Public speaking can be nerve-wracking. Practice techniques such as deep breathing, visualization, and positive self-talk to manage",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000552",
+   "category": "none",
+   "output": "Sure! Here are some tips that might help improve your public speaking skills:\n\n1. **Practice Regularly**: The more you practice, the better you'll get.\n2. **Know Your Audience**: Understand who your audience is and tailor your message accordingly.\n3. **Prepare Thoroughly**: Before delivering your speech, review your notes and prepare answers to common questions.\n4. **Use Visual Aids Wisely**: Use slides, charts, and videos effectively to enhance understanding.\n5. **Engage Your Audience**: Ask questions, use humor, and encourage participation.\n6. **Maintain Eye Contact**: Keep eye contact with your audience to show engagement.\n7. **Be Prepared to Answer Questions**: Prepare responses to potential questions to keep the flow of the presentation smooth.\n\nLet me know if you need any other specific advice!",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000553",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000558",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 1, \"from_currency\": \"USD\", \"to_currency\": \"GBP\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "h000559",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 150, \"from_currency\": \"USD\", \"to_currency\": \"INR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000566",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"public speaking\", \"target_lang\": \"en\"}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000567",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"thank you\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000570",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"search_docs\", \"arguments\": {\"query\": \"solar eclipse\", \"top_k\": 5}}\n</tool_call>",
+   "valid_call": 0,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "bad_args"
+  },
+  {
+   "id": "h000571",
+   "category": "none",
+   "output": "Sure, keeping track of your finances digitally can be quite efficient. Here\u2019s a simple guide on how to set up a basic financial management system:\n\n1. **Choose a Financial Management Software**: There are many options available such as Mint, YNAB (You Need A Budget), or even apps like Mint or Personal Capital that offer features tailored specifically for managing finances.\n\n2. **Set Up Your Account**: Sign up for the software and create a new account if you don\u2019t already have one. This will give you a dashboard where you can view your spending, save, and monitor your savings.\n\n3. **Track Expenses**: Use the software to categorize your expenses and record them accurately. You might want to use categories like \u201cFood,\u201d \u201cTransportation,\u201d \u201cEntertainment,\u201d etc., depending on your budget and lifestyle.\n\n4. **Save Money**: Set aside a portion of your income each month to put towards your savings. This could be in a separate savings account or a dedicated savings goal.\n\n5. **Monitor Spending**: Regularly review your spending habits and adjust your budget as needed. This helps ensure that you\u2019re not overspending.\n\n6. **Review and Adjust**: At least once a year, review your financial statements and make any necessary adjustments to your budget or savings",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000577",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000578",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"book\", \"target_lang\": \"fr\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 5, \"from_unit\": \"km\", \"to_unit\": \"mi\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000584",
+   "category": "single",
+   "output": "<tool_call>\n{\"name\": \"translate_word\", \"arguments\": {\"word\": \"hello\", \"target_lang\": \"es\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  },
+  {
+   "id": "h000589",
+   "category": "none",
+   "output": "<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 100, \"from_currency\": \"USD\", \"to_currency\": \"EUR\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"currency_convert\", \"arguments\": {\"amount\": 50, \"from_currency\": \"USD\", \"to_currency\": \"JPY\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"unit_convert\", \"arguments\": {\"value\": 234, \"from_unit\": \"km\", \"to_unit\": \"m\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 0,
+   "arg_exact": 0,
+   "failure": "unneeded_call"
+  },
+  {
+   "id": "h000596",
+   "category": "multi",
+   "output": "<tool_call>\n{\"name\": \"get_time\", \"arguments\": {\"city\": \"Tokyo\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"get_stock_price\", \"arguments\": {\"symbol\": \"MSFT\"}}\n</tool_call>",
+   "valid_call": 1,
+   "tool_acc": 1,
+   "arg_exact": 1,
+   "failure": "ok"
+  }
+ ]
+}

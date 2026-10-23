@@ -33,6 +33,7 @@ def kd_loss(s_logits, t_logits, labels, T: float = 2.0, alpha: float = 0.5):
 class KDTrainer(Trainer):
     def __init__(self, *a, teacher=None, T=2.0, kd_alpha=0.5, **kw):
         super().__init__(*a, **kw)
+        self.model_accepts_loss_kwargs = False  # let Trainer divide the loss by grad-accum steps (else logged loss is x accum)
         self.teacher, self.T, self.kd_alpha = teacher, T, kd_alpha
         if self.teacher is not None:
             self.teacher.to(self.args.device).eval()

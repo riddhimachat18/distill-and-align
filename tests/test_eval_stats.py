@@ -3,7 +3,7 @@ from src.common import parse_output, format_tool_call
 
 
 def test_mcnemar_and_bootstrap():
-    a, b = [1] * 40 + [0] * 10, [0] * 10 + [1] * 40
+    a, b = [1] * 50, [0] * 30 + [1] * 20
     assert mcnemar_exact(a, b)["p"] < 0.001
     assert mcnemar_exact([1, 0] * 10, [1, 0] * 10)["p"] == 1.0
     m, lo, hi = bootstrap_ci([1] * 50 + [0] * 50)

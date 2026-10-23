@@ -127,22 +127,48 @@ def canon_value(v: Any) -> Any:
     return v
 
 
-def canon_args(name: str, arguments: dict) -> dict:
-    """Validate through Pydantic (fills defaults) when possible, then canonicalise."""
-    from .tools import TOOLS
+# Fields the teacher sometimes invents (a title the user never gave, a date resolved from "tomorrow").
+# They are only compared when the gold value literally appears in the user's request.
+GROUNDED_FIELDS = {"create_event": ["title", "date"], "todo_add": ["task"]}
+FREE_TEXT_FIELDS = {"search_docs": ["query"]}  # paraphrased keywords: never compared
+
+
+def _drop_ungrounded(name: str, args: dict, gold_args: dict | None, query: str | None) -> dict:
+    if query is None or gold_args is None:
+        return args
+    q = query.casefold()
+    drop = set(FREE_TEXT_FIELDS.get(name, []))
+    for k in GROUNDED_FIELDS.get(name, []):
+        v = gold_args.get(k)
+        if v is None or str(v).casefold() not in q:
+            drop.add(k)
+    return {k: v for k, v in args.items() if k not in drop}
+
+
+def canon_args(name: str, arguments: dict, gold_args: dict | None = None, query: str | None = None) -> dict:
+    # Validate through Pydantic (fills defaults), evaluate calculator expressions, drop ungrounded fields, canonicalise.
+    from . import tools as T
 
     args = arguments
-    if name in TOOLS:
+    if name in T.TOOLS:
         try:
-            args = TOOLS[name].Args.model_validate(arguments).model_dump()
+            args = T.TOOLS[name].Args.model_validate(arguments).model_dump()
         except Exception:
             args = arguments
+    if name == "calculator" and isinstance(args.get("expression"), str):
+        try:
+            val = T._eval(T.ast.parse(args["expression"].strip(), mode="eval").body)
+            args = {**args, "expression": round(float(val), 6)}
+        except Exception:
+            pass
+    args = _drop_ungrounded(name, args, gold_args, query)
     return canon_value(args)
 
 
-def canon_call(call: dict) -> str:
+def canon_call(call: dict, gold_args: dict | None = None, query: str | None = None) -> str:
     return json.dumps(
-        {"name": call["name"], "arguments": canon_args(call["name"], call["arguments"])}, sort_keys=True
+        {"name": call["name"], "arguments": canon_args(call["name"], call["arguments"], gold_args, query)},
+        sort_keys=True,
     )
 
 
